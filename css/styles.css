@@ -1,473 +1,110 @@
 /* =============================================================
-   GUIDER - Folha de estilos principal
-   Estrutura:
-     1. Reset e variáveis
-     2. Tipografia / base
-     3. Header e navegação
-     4. Banner (Hero)
-     5. Seção Sobre
-     6. Seção Destinos (Cards)
-     7. Footer
-     8. Media Queries (responsividade)
+   GUIDER — Folha de estilos personalizada (v2.0 - Bootstrap)
+   -------------------------------------------------------------
+   Toda a RESPONSIVIDADE e LAYOUT são feitos pelo Bootstrap 5
+   (grid system + classes utilitárias). Este arquivo contém
+   APENAS ajustes estéticos/identidade visual:
+     1. Variáveis e tipografia base
+     2. Header / Navbar (cores Guider)
+     3. Banner (hero)
+     4. Cards de destinos (efeitos hover)
+     5. Footer
+   NÃO há media queries — o Bootstrap cuida de toda a quebra.
    ============================================================= */
 
 
-/* ===================== 1. RESET E VARIÁVEIS ===================== */
-*,
-*::before,
-*::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
+/* ===================== 1. VARIÁVEIS / BASE ===================== */
 :root {
-    /* Paleta de cores do projeto */
-    --cor-primaria: #3498db;
-    --cor-secundaria: #2ecc71;
-    --cor-gradiente: linear-gradient(135deg, #2ecc71, #3498db);
-    --cor-texto: #2c3e50;
-    --cor-texto-claro: #5d6d7e;
-    --cor-fundo: #f5f7fa;
-    --cor-branca: #ffffff;
-    --cor-borda: #e1e8ed;
-
-    /* Sombra padrão dos cards */
-    --sombra-suave: 0 4px 10px rgba(0, 0, 0, 0.08);
-    --sombra-forte: 0 8px 24px rgba(0, 0, 0, 0.15);
-
-    /* Raio de borda padrão */
-    --raio-borda: 12px;
-
-    /* Largura máxima do conteúdo */
-    --largura-max: 1200px;
+    --guider-primaria:    #3498db;             /* azul Guider */
+    --guider-secundaria:  #2ecc71;             /* verde Guider */
+    --guider-gradiente:   linear-gradient(135deg, #2ecc71, #3498db);
+    --guider-escuro:      #2c3e50;             /* fundo do footer */
+    --guider-radius:      14px;
 }
 
-
-/* ===================== 2. TIPOGRAFIA / BASE ===================== */
-html {
-    scroll-behavior: smooth; /* rolagem suave para âncoras internas */
-}
+/* Tipografia geral e rolagem suave para âncoras internas (#sobre, #destinos) */
+html { scroll-behavior: smooth; }
 
 body {
     font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
-    background-color: var(--cor-fundo);
-    color: var(--cor-texto);
-    line-height: 1.6;
-}
-
-img {
-    max-width: 100%;
-    display: block;
-}
-
-a {
-    color: var(--cor-primaria);
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-a:hover {
-    color: var(--cor-secundaria);
-}
-
-ul {
-    list-style: none;
+    color: #2c3e50;
 }
 
 
-/* ===================== 3. HEADER E NAVEGAÇÃO ===================== */
-.site-header {
-    background: var(--cor-gradiente);
-    color: var(--cor-branca);
-    box-shadow: var(--sombra-suave);
-    position: sticky;        /* fica fixo no topo durante a rolagem */
-    top: 0;
-    z-index: 1000;
+/* ===================== 2. HEADER / NAVBAR ===================== */
+/* Aplica o gradiente da identidade Guider sobre o navbar do Bootstrap */
+.guider-navbar {
+    background: var(--guider-gradiente) !important;
 }
 
-/* Container interno usando Flexbox para alinhar logo e menu */
-.header-container {
-    max-width: var(--largura-max);
-    margin: 0 auto;
-    padding: 16px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.logo {
-    color: var(--cor-branca);
-    font-size: 1.6rem;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.logo:hover {
-    color: var(--cor-branca);
-    opacity: 0.9;
-}
-
-/* Menu de navegação principal: Flexbox horizontal */
-.nav-principal ul {
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-}
-
-.nav-principal a {
-    color: var(--cor-branca);
+/* Underline animado nos links do menu ao passar o mouse */
+.guider-navbar .nav-link {
+    position: relative;
     font-weight: 500;
-    padding: 6px 4px;
-    border-bottom: 2px solid transparent;
-    transition: border-color 0.2s ease;
+    transition: opacity .2s ease;
 }
 
-.nav-principal a:hover {
-    color: var(--cor-branca);
-    border-bottom-color: var(--cor-branca);
+.guider-navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 0;
+    height: 2px;
+    background: #fff;
+    transition: width .25s ease, left .25s ease;
+}
+
+.guider-navbar .nav-link:hover::after,
+.guider-navbar .nav-link.active::after {
+    width: 70%;
+    left: 15%;
 }
 
 
-/* ===================== 4. BANNER (HERO) ===================== */
-/* Layout em 2 colunas no desktop usando CSS Grid */
-.banner {
-    max-width: var(--largura-max);
-    margin: 0 auto;
-    padding: 60px 24px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;     /* 2 colunas iguais */
-    gap: 48px;
-    align-items: center;
+/* ===================== 3. BANNER (HERO) ===================== */
+/* Pequenos refinamentos sobre o componente — o LAYOUT em 2 colunas
+   já é resolvido pelas classes col-lg-6 do Bootstrap. */
+.banner-hero {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
 }
 
-.banner-texto h1 {
-    font-size: 2.6rem;
-    line-height: 1.2;
-    color: var(--cor-texto);
-    margin-bottom: 20px;
-}
-
-.banner-intro {
-    font-size: 1.1rem;
-    color: var(--cor-texto-claro);
-    margin-bottom: 28px;
-}
-
-/* Botão de chamada para ação (CTA) */
-.btn-cta {
-    display: inline-block;
-    background: var(--cor-gradiente);
-    color: var(--cor-branca);
-    padding: 14px 32px;
-    border-radius: var(--raio-borda);
-    font-weight: bold;
-    box-shadow: var(--sombra-suave);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.btn-cta:hover {
-    color: var(--cor-branca);
-    transform: translateY(-2px);
-    box-shadow: var(--sombra-forte);
-}
-
-.banner-imagem img {
+.banner-img {
     width: 100%;
     height: 380px;
     object-fit: cover;
-    border-radius: var(--raio-borda);
-    box-shadow: var(--sombra-forte);
 }
 
 
-/* ===================== 5. SEÇÃO SOBRE ===================== */
-/* Também usa CSS Grid em 2 colunas no desktop */
-.sobre {
-    max-width: var(--largura-max);
-    margin: 0 auto;
-    padding: 60px 24px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: center;
-}
-
-.sobre-texto h2 {
-    font-size: 2rem;
-    margin-bottom: 16px;
-    color: var(--cor-primaria);
-}
-
-.sobre-texto p {
-    margin-bottom: 14px;
-    color: var(--cor-texto-claro);
-}
-
-/* Bloco da direita: 2x2 grid de pequenos destaques */
-.sobre-destaques {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-.destaque {
-    background: var(--cor-branca);
-    padding: 20px;
-    border-radius: var(--raio-borda);
-    box-shadow: var(--sombra-suave);
-    border-left: 4px solid var(--cor-secundaria);
-    transition: transform 0.2s ease;
-}
-
-.destaque:hover {
-    transform: translateY(-4px);
-}
-
-.destaque h3 {
-    font-size: 1rem;
-    margin-bottom: 8px;
-    color: var(--cor-texto);
-}
-
-.destaque p {
-    font-size: 0.9rem;
-    color: var(--cor-texto-claro);
-}
-
-
-/* ===================== 6. SEÇÃO DESTINOS (CARDS) ===================== */
-.destinos {
-    max-width: var(--largura-max);
-    margin: 0 auto;
-    padding: 60px 24px;
-    text-align: center;
-}
-
-.destinos h2 {
-    font-size: 2rem;
-    color: var(--cor-primaria);
-    margin-bottom: 8px;
-}
-
-.destinos-subtitulo {
-    color: var(--cor-texto-claro);
-    margin-bottom: 40px;
-}
-
-/* Grid de cards: auto-fit garante reflow elegante em telas variadas */
-.grid-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 28px;
-    text-align: left;
-}
-
-.card {
-    background: var(--cor-branca);
-    border-radius: var(--raio-borda);
+/* ===================== 4. CARDS DE DESTINOS ===================== */
+/* Efeito hover de elevação, mantendo o componente .card do Bootstrap. */
+.card-destino {
+    border-radius: var(--guider-radius);
     overflow: hidden;
-    box-shadow: var(--sombra-suave);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    display: flex;
-    flex-direction: column;
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
-.card:hover {
+.card-destino:hover {
     transform: translateY(-6px);
-    box-shadow: var(--sombra-forte);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .15) !important;
 }
 
-.card img {
-    width: 100%;
-    height: 200px;
+.card-destino-img {
+    height: 220px;
     object-fit: cover;
 }
 
-.card-conteudo {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;          /* mantém todos os cards com mesma altura */
-    gap: 12px;
+
+/* ===================== 5. FOOTER ===================== */
+.guider-footer {
+    background-color: var(--guider-escuro);
 }
 
-.card-conteudo h3 {
-    font-size: 1.3rem;
-    color: var(--cor-texto);
+/* Cor de hover dos links sociais (mantém acessibilidade) */
+.social-link {
+    transition: color .2s ease;
 }
 
-.card-conteudo p {
-    color: var(--cor-texto-claro);
-    flex-grow: 1;
-}
-
-.card-link {
-    align-self: flex-start;
-    font-weight: bold;
-    color: var(--cor-primaria);
-}
-
-.card-link:hover {
-    color: var(--cor-secundaria);
-}
-
-
-/* ===================== 7. FOOTER ===================== */
-.site-footer {
-    background: var(--cor-texto);
-    color: var(--cor-branca);
-    margin-top: 40px;
-}
-
-/* Container interno do rodapé com Flexbox */
-.footer-container {
-    max-width: var(--largura-max);
-    margin: 0 auto;
-    padding: 40px 24px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 32px;
-}
-
-.footer-bloco {
-    flex: 1;
-    min-width: 220px;
-}
-
-.footer-logo {
-    font-size: 1.4rem;
-    margin-bottom: 8px;
-}
-
-.footer-bloco h3 {
-    margin-bottom: 12px;
-    color: var(--cor-secundaria);
-    font-size: 1.1rem;
-}
-
-.footer-bloco p {
-    margin-bottom: 6px;
-    color: #d6dbdf;
-    font-size: 0.95rem;
-}
-
-.redes-sociais li {
-    margin-bottom: 8px;
-}
-
-.redes-sociais a {
-    color: #d6dbdf;
-}
-
-.redes-sociais a:hover {
-    color: var(--cor-secundaria);
-}
-
-.footer-rodape {
-    text-align: center;
-    padding: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 0.85rem;
-    color: #b0b8be;
-}
-
-
-/* ===================== 8. MEDIA QUERIES (RESPONSIVIDADE) ===================== */
-
-/* Tablet — ajustes intermediários */
-@media (max-width: 992px) {
-
-    .banner-texto h1 {
-        font-size: 2.2rem;
-    }
-
-    .sobre-destaques {
-        grid-template-columns: 1fr; /* destaques empilhados */
-    }
-}
-
-
-/* Mobile — uma única coluna em todas as seções */
-@media (max-width: 768px) {
-
-    /* Header: logo em cima, menu embaixo, ambos centralizados */
-    .header-container {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .nav-principal ul {
-        justify-content: center;
-        gap: 16px;
-    }
-
-    /* Banner: vira 1 coluna e o texto vem antes da imagem */
-    .banner {
-        grid-template-columns: 1fr;
-        padding: 40px 20px;
-        gap: 28px;
-        text-align: center;
-    }
-
-    .banner-texto h1 {
-        font-size: 1.8rem;
-    }
-
-    .banner-imagem img {
-        height: 240px;
-    }
-
-    /* Sobre: vira 1 coluna */
-    .sobre {
-        grid-template-columns: 1fr;
-        padding: 40px 20px;
-        gap: 28px;
-    }
-
-    .sobre-destaques {
-        grid-template-columns: 1fr 1fr; /* mantém 2 colunas pequenas */
-    }
-
-    /* Destinos: 1 card por linha */
-    .destinos {
-        padding: 40px 20px;
-    }
-
-    .grid-cards {
-        grid-template-columns: 1fr;
-    }
-
-    /* Footer: blocos empilhados */
-    .footer-container {
-        flex-direction: column;
-        text-align: center;
-    }
-}
-
-
-/* Mobile pequeno (<= 480px): refinamentos finais */
-@media (max-width: 480px) {
-
-    .banner-texto h1 {
-        font-size: 1.6rem;
-    }
-
-    .banner-intro {
-        font-size: 1rem;
-    }
-
-    .sobre-destaques {
-        grid-template-columns: 1fr; /* tudo em coluna única */
-    }
-
-    .btn-cta {
-        width: 100%;
-        text-align: center;
-    }
+.social-link:hover {
+    color: var(--guider-secundaria) !important;
 }
